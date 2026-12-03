@@ -120,7 +120,7 @@ origen se toma de él.
   procedimiento). Solo Windows: usan un `.cur` y `winsound` (incluidos en Windows 7 y Python). Los WAV de
   `assets/` se pueden reemplazar.
 
-## Novedades de la versión 4
+## Novedades de la versión de lanzamiento
 - **Conversión mucho más rápida**: el programa compara los índices (header) del `PILL.BIG` de origen con los del
   `PILL.BIG` ORIGINAL de destino. Cada entrada del origen se compara (tamaño + CRC32) con la huella del PILL.BIG
   original de su plataforma (`toolsomen/data/fingerprints.json`); lo que no se ha tocado se toma tal cual del
