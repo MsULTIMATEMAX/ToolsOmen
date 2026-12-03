@@ -27,17 +27,17 @@ Para añadir otro idioma latino basta copiar un bloque de `toolsomen/i18n.py`
 - **Desempaquetar**: lee el header directamente (cantidad, y por entrada: hash, tamaño, offset;
   little endian) y detecta solo si es PS1 o PC. Casillas: *Hashnames (con extensión)* / *Nombres*,
   convertir TIM→PNG y audio→WAV (sin conservar los originales), *Borrar Basura*.
-![Desempaquetar](Preview/Desempaquetar.png)
+  ![Desempaquetar](Preview/Desempaquetar.png)
 - **Empaquetar**: elige carpeta y destino; casillas *PS1 (bloques de 2048)* / *PC (continuo)*.
 ![Empaquetar](Preview/Empaquetar.png)
 - **Parchear**: toma un `.BIG` base y una carpeta con solo los archivos a cambiar; el resto se copia
   tal cual y se conservan orden, versión y cola del base. Siempre escribe un archivo nuevo.
-![Parchear](Preview/Parchear.png)
+  ![Parchear](Preview/Parchear.png)
 - **Convertir**: TIM2PNG, PNG2TIM, FAG2WAV, WAV2FAG, VAG2WAV, WAV2VAG (archivo o carpeta).
 ![Convertir](Preview/Convertir.png)
 - **PS1 / PC**: convierte directamente un `PILL.BIG` de PS1 a PC o de PC a PS1 (la dirección se detecta sola);
   exige el PILL.BIG ORIGINAL de la versión destino.
-![PS1 / PC](Preview/PS1-PC.png)
+  ![PS1 / PC](Preview/PS1-PC.png)
 
 ## Novedades de esta versión
 - **Anti-Glitch** (pestaña Empaquetar, activada por defecto): `CONCEPT.tim` (121B1310, PS1 y PC) y
