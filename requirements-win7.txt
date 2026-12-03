@@ -1,0 +1,4 @@
+# Para compilar un .exe que funcione en Windows 7 (Python 3.8.x, 32 o 64 bits)
+pillow==9.5.0
+numpy==1.24.4
+pyinstaller==5.13.2
