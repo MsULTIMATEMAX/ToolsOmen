@@ -1,4 +1,4 @@
-# Tools Omen By MsULTIMATEMAX
+# ToolsOmen
 
 Desempaqueta, empaqueta y parchea el `PILL.BIG` de **Blood Omen: Legacy of Kain**
 (versión PS1 `PS1_PILL.BIG` y PC `PC_PILL.BIG`). Inspirada en BloodPill y SoulSpiral.
