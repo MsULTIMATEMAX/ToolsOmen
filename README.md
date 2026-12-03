@@ -31,14 +31,14 @@ Para añadir otro idioma latino basta copiar un bloque de `toolsomen/i18n.py`
   ![Desempaquetar](Preview/Desempaquetar.png)
 - **Empaquetar**: elige carpeta y destino; casillas *PS1 (bloques de 2048)* / *PC (continuo)*.
 
-![Empaquetar](Preview/Empaquetar.png)
+  ![Empaquetar](Preview/Empaquetar.png)
 - **Parchear**: toma un `.BIG` base y una carpeta con solo los archivos a cambiar; el resto se copia
   tal cual y se conservan orden, versión y cola del base. Siempre escribe un archivo nuevo.
 
   ![Parchear](Preview/Parchear.png)
 - **Convertir**: TIM2PNG, PNG2TIM, FAG2WAV, WAV2FAG, VAG2WAV, WAV2VAG (archivo o carpeta).
 
-![Convertir](Preview/Convertir.png)
+  ![Convertir](Preview/Convertir.png)
 - **PS1 / PC**: convierte directamente un `PILL.BIG` de PS1 a PC o de PC a PS1 (la dirección se detecta sola);
   exige el PILL.BIG ORIGINAL de la versión destino.
 
