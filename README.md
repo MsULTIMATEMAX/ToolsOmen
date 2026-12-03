@@ -1,7 +1,7 @@
 # Tools Omen By MsULTIMATEMAX
 
 Desempaqueta, empaqueta y parchea el `PILL.BIG` de **Blood Omen: Legacy of Kain**
-(versión PS1 `PS1_PILL.BIG` y PC `PC_PILL.BIG`). Basada en BloodPill y SoulSpiral.
+(versión PS1 `PS1_PILL.BIG` y PC `PC_PILL.BIG`). Inspirada en BloodPill y SoulSpiral.
 
 ## Instalación y uso
 1. **Extrae TODO el ZIP** en una carpeta (no ejecutes nada desde dentro del ZIP).
@@ -42,7 +42,7 @@ Para añadir otro idioma latino basta copiar un bloque de `toolsomen/i18n.py`
 - **Desempaquetar con conversión** ya no guarda los originales: se escribe solo el PNG / WAV, y al empaquetar se
   reconstruye el TIM (posiciones VRAM, CLUT y tamaños declarados salen de las tablas locales) o el audio
   (formato, frecuencia y cabecera VAGp según el hashname y la plataforma de destino).
-- **wave\**: los 44 audios WAV de PC van a `wave\` (como BloodPill). Se valida su cabecera RIFF/WAVE/fmt/data:
+- **wave\**: los 44 audios WAV de PC van a `wave\`. Se valida su cabecera RIFF/WAVE/fmt/data:
   los 44 son PCM de 16 bit mono; 42 tienen el tamaño RIFF distinto del archivo y 1 va a 44100 Hz (se
   conservan intactos, solo se avisa).
 - **ALL.VAG / SMALL.VAG** son obligatorios en PS1: si faltan piezas se completan con el ALL.VAG original incluido.
@@ -51,7 +51,7 @@ Para añadir otro idioma latino basta copiar un bloque de `toolsomen/i18n.py`
   y viceversa (el nombre se une por nombre base, sin numeración). Con *convertir audio* las piezas se extraen
   como `NN_nombre.wav`.
 - **TIM 6F14784C** y similares: el tamaño declarado de su bloque de imagen no coincidía con el real; el lector ahora
-  usa las dimensiones (como BloodPill) y conserva el valor declarado para reconstruirlo igual.
+  usa las dimensiones y conserva el valor declarado para reconstruirlo igual.
 - **mapglow.sdt**: el último objeto (08) está guardado sin comprimir; ahora se lee/escribe correctamente (el
   `08.bmp` coincide con tu `08_FIXED.bmp`), `tail` queda vacío y `size_field` se recalcula al empaquetar.
 
@@ -135,7 +135,7 @@ origen se toma de él.
   startup2/3, mapnew0/1...) siempre se exporta/importa completamente opaca. Una consecuencia buscada: si uno de ellos
   tenía píxeles `0x0000`, al volver a TIM pasan a `0x8000`. El resto sigue la regla 0x0000 = Alfa 0, 0x8000 = Alfa 255.
 - **crdlarge/crdsmall del SPA**: algunas herramientas escriben el bloque CLUT con ancho y alto 0 (tamaño declarado
-  válido); ahora se leen (como BloodPill) y conservan su transparencia. Eran los "TIM inválidos" del SPA (31 de ellos).
+  válido); ahora se leen y conservan su transparencia. Eran los "TIM inválidos" del SPA (31 de ellos).
 - **Contenedores personalizados**: la plataforma se detecta por **estructura binaria**, nunca por el nombre
   (`Alpha_PILL.BIG` -> PS1: sectores de 2048 con relleno 00; `MsULTIMATEMAX.SPA` -> PC: continuo). Un `.wav` solo se trata
   como pieza de ALL.VAG si de verdad tiene cabecera RIFF/WAVE; los demás archivos con ese hash son archivos normales.
@@ -154,15 +154,8 @@ origen se toma de él.
   relleno a 2048. Filtros y cuantización portados de psxsdk (`libadpcm`).
 - **PC**: FAG = IMA ADPCM crudo (nibble alto primero). El códec incluido replica el `-t ima` de SoX
   (re-codifica byte a byte el av0001.fag original).
-- WAV→FAG/VAG se remuestrea a la frecuencia del archivo (tabla de BloodPill / cabecera VAGp).
+- WAV→FAG/VAG se remuestrea a la frecuencia del archivo.
 
 ## Límites conocidos
-- La ventana se probó con un tkinter simulado (la lógica, los flujos y la maqueta del diseño), no en
-  una pantalla real. La verificación de archivos reales se hizo con `tests/test_roundtrip.py`.
-- No se comprobó en consola/emulador que el juego acepte los FAG/VAG que se generen desde WAV nuevos.
-- No se invocan los binarios de SoX, psxsdk ni PSn00bSDK: se portó su lógica a Python.
-- Los sprites `.sdr/.sha/.shd` y las demás imágenes `.ctm` se extraen crudos (solo los 4 archivos
-  especiales pedidos se convierten a BMP; los TIM a PNG).
-
-## Continuidad del desarrollo (agentes)
-
+- No se ha verificado la funcionabilidad del empaquetado en versiones prototipo pese a que no debería
+  presentar errores pues comparte similitud en estructura.
