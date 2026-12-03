@@ -24,13 +24,18 @@ Para añadir otro idioma latino basta copiar un bloque de `toolsomen/i18n.py`
 (`python -c "from toolsomen import i18n; print(i18n.check_catalogs())"` verifica que no falte ninguna clave).
 
 ## Pestañas (5)
+![Desempaquetar](preview/Desempaquetar.png)
 - **Desempaquetar**: lee el header directamente (cantidad, y por entrada: hash, tamaño, offset;
   little endian) y detecta solo si es PS1 o PC. Casillas: *Hashnames (con extensión)* / *Nombres*,
   convertir TIM→PNG y audio→WAV (sin conservar los originales), *Borrar Basura*.
+  ![Empaquetar](preview/Empaquetar.png)
 - **Empaquetar**: elige carpeta y destino; casillas *PS1 (bloques de 2048)* / *PC (continuo)*.
+![Parchear](preview/Parchear.png)
 - **Parchear**: toma un `.BIG` base y una carpeta con solo los archivos a cambiar; el resto se copia
   tal cual y se conservan orden, versión y cola del base. Siempre escribe un archivo nuevo.
+  ![Convertir](preview/Convertir.png)
 - **Convertir**: TIM2PNG, PNG2TIM, FAG2WAV, WAV2FAG, VAG2WAV, WAV2VAG (archivo o carpeta).
+![PS1 / PC](preview/PS1-PC.png)
 - **PS1 / PC**: convierte directamente un `PILL.BIG` de PS1 a PC o de PC a PS1 (la dirección se detecta sola);
   exige el PILL.BIG ORIGINAL de la versión destino.
 
