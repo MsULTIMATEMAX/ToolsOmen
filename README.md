@@ -87,6 +87,9 @@ origen se toma de él.
 - `mapglow.sdt` y los 3 `.ctm` (726D1836, 726D1837, 76681837) solo se extraen en subcarpeta cuando
   **"Convertir TIM a PNG"** está activada; sus imágenes internas salen también en **PNG** (indexado, índice 0
   transparente en mapglow; CLUT con `tRNS` en los .ctm). Sin esa casilla quedan como archivos crudos.
+  Ilustración de traducción archivos `.ctm` (726D1836, 726D1837, 76681837):
+
+  ![Desempaquetar](Preview/Tiles_Comparison.png)
 
 ## Rendimiento y comodidad
 - **Varios núcleos** (`multiprocessing`): las conversiones por lotes, el desempaquetado/empaquetado con
